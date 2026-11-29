@@ -47,7 +47,7 @@ test -x "$clang"
 "$clang" -std=c11 -O2 -Wall -Wextra -Werror -fPIE -pie \
     -fstack-protector-strong -Wl,-z,relro,-z,now -Wl,-z,noexecstack \
     app/src/main/cpp/root/tcroot.c -o "$out/libtcroot.so"
-bash gradlew --no-daemon ":app:test${task}UnitTest" ":app:assemble${task}"
+bash gradlew --no-daemon :app:testDebugUnitTest ":app:assemble${task}"
 python3 - "$variant" <<'PY'
 import glob, sys, zipfile
 apks = glob.glob("app/build/outputs/apk/" + sys.argv[1] + "/*.apk")

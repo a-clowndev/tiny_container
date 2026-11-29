@@ -55,7 +55,7 @@ jobs:
             exit 1
           fi
           sdkmanager --channel=3 "$platform" "ndk;27.2.12479018" "cmake;3.22.1" "build-tools;36.0.0"
-      - name: Build ARM64 release variant
+      - name: Run project unit tests and build ARM64 release variant
         run: bash scripts/build-root-apk.sh release
       - name: Sign and verify release APK; encrypt signing recovery
         shell: bash
