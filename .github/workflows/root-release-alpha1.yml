@@ -1,0 +1,150 @@
+name: Build and publish Root Edition alpha1 release
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/root-release-alpha1.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: root-edition-alpha1-release
+  cancel-in-progress: false
+jobs:
+  release-build:
+    if: github.repository == 'a-clowndev/tiny_container' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Confirm first release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v4.2.3-root-alpha1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::error::This alpha release already exists; do not generate a replacement signing key."
+            exit 1
+          fi
+      - run: python3 tests/test_tcroot.py
+      - run: bash -n scripts/build-root-apk.sh
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Set up Android SDK tools
+        uses: android-actions/setup-android@138b5fb1cf087fdb4c5f3c621466fe304d0cf2e3 # v4.0.3
+        with:
+          packages: ''
+      - name: Install SDK / NDK
+        run: |
+          sdkmanager --version
+          # New SDK catalogs use major.minor platform IDs; include preview channels.
+          sdkmanager --list --channel=3 > "$RUNNER_TEMP/sdk-packages.txt"
+          grep -E 'platforms;android-(3[567]|Cinnamon)' "$RUNNER_TEMP/sdk-packages.txt" || true
+          platform=""
+          for candidate in "platforms;android-37.0" "platforms;android-37"; do
+            if awk -F '|' -v wanted="$candidate" '{gsub(/^[ \t]+|[ \t]+$/, "", $1); if ($1 == wanted) found=1} END {exit !found}' "$RUNNER_TEMP/sdk-packages.txt"; then
+              platform="$candidate"
+              break
+            fi
+          done
+          if [ -z "$platform" ]; then
+            echo "::error::No compatible numeric API 37 SDK package in the Android repository"
+            exit 1
+          fi
+          sdkmanager --channel=3 "$platform" "ndk;27.2.12479018" "cmake;3.22.1" "build-tools;36.0.0"
+      - name: Build ARM64 release variant
+        run: bash scripts/build-root-apk.sh release
+      - name: Sign and verify release APK; encrypt signing recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"; unset TC_SIGN_PASSWORD' EXIT
+          export TC_SIGN_PASSWORD="$(openssl rand -hex 32)"
+          echo "::add-mask::$TC_SIGN_PASSWORD"
+          keytool -genkeypair -storetype PKCS12 -keystore "$tmp/signing.p12" \
+            -storepass:env TC_SIGN_PASSWORD -keypass:env TC_SIGN_PASSWORD \
+            -alias tinycontainerroot -keyalg RSA -keysize 3072 -validity 10000 \
+            -dname "CN=Tiny Container Root Edition, O=a-clowndev"
+          bt="${ANDROID_HOME}/build-tools/36.0.0"
+          unsigned="app/build/outputs/apk/release/app-release-unsigned.apk"
+          test -f "$unsigned"
+          mkdir -p dist recovery
+          apk="dist/tiny-container-root-4.2.3-root-alpha1-arm64-release.apk"
+          "$bt/zipalign" -P 16 -f 4 "$unsigned" "$tmp/aligned.apk"
+          "$bt/apksigner" sign --ks "$tmp/signing.p12" --ks-key-alias tinycontainerroot \
+            --ks-pass env:TC_SIGN_PASSWORD --key-pass env:TC_SIGN_PASSWORD \
+            --out "$apk" "$tmp/aligned.apk"
+          "$bt/apksigner" verify --verbose --print-certs "$apk" | tee dist/signing-certificate.txt
+          "$bt/zipalign" -c -P 16 4 "$apk"
+          "$bt/aapt" dump badging "$apk" > "$tmp/badging.txt"
+          grep -F "package: name='io.github.ariopratomo.tinycontainerroot'" "$tmp/badging.txt"
+          grep -F "versionName='4.2.3-root-alpha1'" "$tmp/badging.txt"
+          grep -F "native-code: 'arm64-v8a'" "$tmp/badging.txt"
+          if grep -q 'application-debuggable' "$tmp/badging.txt"; then
+            echo "::error::Release APK must not be debuggable"
+            exit 1
+          fi
+          python3 - "$apk" <<'PY'
+          import sys, zipfile
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              assert "lib/arm64-v8a/libtcroot.so" in z.namelist()
+              assert z.testzip() is None
+          PY
+          (cd dist && sha256sum *.apk > SHA256SUMS)
+          # The one-time signing key stays private: archive it only inside
+          # an authenticated CMS envelope encrypted to the owner's recovery cert.
+          printf '%s\n' "$TC_SIGN_PASSWORD" > "$tmp/password.txt"
+          tar -C "$tmp" -cf "$tmp/recovery.tar" signing.p12 password.txt
+          openssl cms -encrypt -binary -aes-256-gcm -outform DER \
+            -in "$tmp/recovery.tar" -out recovery/signing-recovery.cms \
+            .github/root-release-recovery-cert.pem
+          test -s recovery/signing-recovery.cms
+      - name: Save encrypted signing recovery
+        uses: actions/upload-artifact@v4
+        with:
+          name: root-alpha1-signing-recovery-encrypted
+          path: recovery/signing-recovery.cms
+          if-no-files-found: error
+          retention-days: 90
+      - name: Save verified release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: tiny-container-root-alpha1-arm64-release
+          path: dist/
+          if-no-files-found: error
+  publish:
+    needs: release-build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: tiny-container-root-alpha1-arm64-release
+          path: dist
+      - name: Publish GitHub prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd dist
+          sha256sum --check SHA256SUMS
+          cat > notes.md <<'EOF'
+          Experimental ARM64 Root Edition alpha, Android 9 or newer.
+          This is a non-debuggable release APK signed with a dedicated release certificate.
+          PRoot remains available without root. Native chroot requires separately granted root and SELinux Enforcing.
+          Host checks and APK signature/packaging checks passed; physical-device testing and a full security audit are pending.
+          This build is not an assurance of Play Protect approval. Do not disable device security protections.
+          The previous debug APK uses a different signing certificate; back up data before changing installations.
+          EOF
+          gh release create v4.2.3-root-alpha1 \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Tiny Container Root Edition 4.2.3-root-alpha1" \
+            --prerelease --notes-file notes.md \
+            tiny-container-root-4.2.3-root-alpha1-arm64-release.apk SHA256SUMS signing-certificate.txt

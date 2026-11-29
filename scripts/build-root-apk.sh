@@ -2,6 +2,12 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 set -euo pipefail
 cd "$(dirname "$0")/.."
+variant="${1:-debug}"
+case "$variant" in
+    debug) task=Debug ;;
+    release) task=Release ;;
+    *) echo "Usage: $0 [debug|release]" >&2; exit 2 ;;
+esac
 : "${ANDROID_SDK_ROOT:=${ANDROID_HOME:-}}"
 : "${ANDROID_NDK_HOME:=${ANDROID_SDK_ROOT}/ndk/27.2.12479018}"
 : "${ANDROID_SDK_ROOT:?Set ANDROID_SDK_ROOT to the Android SDK}"
@@ -41,10 +47,10 @@ test -x "$clang"
 "$clang" -std=c11 -O2 -Wall -Wextra -Werror -fPIE -pie \
     -fstack-protector-strong -Wl,-z,relro,-z,now -Wl,-z,noexecstack \
     app/src/main/cpp/root/tcroot.c -o "$out/libtcroot.so"
-bash gradlew --no-daemon :app:testDebugUnitTest :app:assembleDebug
-python3 - <<'PY'
-import glob, zipfile
-apks = glob.glob("app/build/outputs/apk/debug/*.apk")
+bash gradlew --no-daemon ":app:test${task}UnitTest" ":app:assemble${task}"
+python3 - "$variant" <<'PY'
+import glob, sys, zipfile
+apks = glob.glob("app/build/outputs/apk/" + sys.argv[1] + "/*.apk")
 assert apks, "APK not produced"
 for apk in apks:
     with zipfile.ZipFile(apk) as z:

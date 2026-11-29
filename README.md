@@ -67,6 +67,8 @@ Root Edition debug builds, when CI succeeds, are available from [this fork’s A
 
 ## Build
 
+For signed release builds and signing-key continuity, see [Release signing and recovery](doc/RELEASE-SIGNING.md). Release signing does not establish Play Protect approval.
+
 For a Root Edition APK, use `bash scripts/build-root-apk.sh` with the Android SDK/NDK installed. The script verifies the pinned upstream native archive checksum, compiles the ARM64 launcher, builds the debug APK and checks the helper is packaged. See the [build guide](doc/ROOT-EDITION.md#build-and-test).  
 For automatic container installation on first launch, rename your container to rootfs.tar.zst and place it in app/src/main/assets.  
 For container information, including how to make your own containers and some pre-built containers I've already prepared, check out [this](https://github.com/tiny-computer/images) repository.
