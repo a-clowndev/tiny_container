@@ -12,4 +12,4 @@ Fork eksperimental dari Cateners/tiny_container. Mode PRoot asli tetap tersedia;
 
 Tidak semua ROM, kernel, root manager atau rootfs kompatibel. Jangan menonaktifkan SELinux. Mode native ini bukan sandbox keamanan; tidak mendukung apt sebagai root, systemd/Docker, atau integrasi audio/GPU bawaan pada tahap alpha. Jangan gunakan rootfs yang tidak tepercaya.
 
-Build dan pengujian: [Root Edition guide](ROOT-EDITION.md). Status APK debug: [Actions](https://github.com/ariopratomo/tiny_container/actions). Sebelum menguji di HP utama, baca [checklist perangkat](ROOT-EDITION.md#device-validation-gate). Belum ada klaim kelulusan pengujian fisik.
+Build dan pengujian: [Root Edition guide](ROOT-EDITION.md). Status APK debug: [Actions](https://github.com/a-clowndev/tiny_container/actions). Sebelum menguji di HP utama, baca [checklist perangkat](ROOT-EDITION.md#device-validation-gate). Belum ada klaim kelulusan pengujian fisik.

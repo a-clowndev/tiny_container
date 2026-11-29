@@ -5,8 +5,8 @@
 > 本仓库是 [Cateners/tiny_container](https://github.com/Cateners/tiny_container) 的 GPL-3.0 实验性 fork。保留原 PRoot 功能，新增 ARM64 Android 的原生 chroot alpha。chroot 内程序以应用 UID 运行，不是 root shell。仅使用可信 rootfs，并保持 SELinux enforcing。
 
 - [Root Edition 文档（英文）](doc/ROOT-EDITION.md)
-- [Root Edition APK 构建状态](https://github.com/ariopratomo/tiny_container/actions)
-- [Root Edition 发布](https://github.com/ariopratomo/tiny_container/releases)
+- [Root Edition APK 构建状态](https://github.com/a-clowndev/tiny_container/actions)
+- [Root Edition 发布](https://github.com/a-clowndev/tiny_container/releases)
 
 ## 原项目 PRoot 介绍
 
@@ -58,7 +58,7 @@
 
 ## 下载
 
-Root Edition 调试构建见本 fork 的 [Actions](https://github.com/ariopratomo/tiny_container/actions)。原项目 APK 不包含此 fork 的原生启动器。
+Root Edition 调试构建见本 fork 的 [Actions](https://github.com/a-clowndev/tiny_container/actions)。原项目 APK 不包含此 fork 的原生启动器。
 
 ## 编译
 

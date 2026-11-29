@@ -63,7 +63,7 @@ Original upstream author's scope (quoted project direction; this fork adds exper
 
 ## Download
 
-Root Edition debug builds, when CI succeeds, are available from [this fork’s Actions](https://github.com/ariopratomo/tiny_container/actions). Signed releases, if published, will be on [this fork’s releases](https://github.com/ariopratomo/tiny_container/releases). The [upstream releases](https://github.com/Cateners/tiny_container/releases) are the original PRoot app, not Root Edition.
+Root Edition debug builds, when CI succeeds, are available from [this fork’s Actions](https://github.com/a-clowndev/tiny_container/actions). Signed releases, if published, will be on [this fork’s releases](https://github.com/a-clowndev/tiny_container/releases). The [upstream releases](https://github.com/Cateners/tiny_container/releases) are the original PRoot app, not Root Edition.
 
 ## Build
 

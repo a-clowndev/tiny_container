@@ -24,13 +24,24 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+      - name: Set up Android SDK tools
+        uses: android-actions/setup-android@138b5fb1cf087fdb4c5f3c621466fe304d0cf2e3 # v4.0.3
+        with:
+          packages: ''
       - name: Install SDK / NDK
         run: |
+          sdkmanager --version
           sdkmanager "platforms;android-37" "ndk;27.2.12479018" "cmake;3.22.1"
       - name: Build and verify ARM64 debug APK
         run: bash scripts/build-root-apk.sh
+      - name: Prepare downloadable ARM64 APK and checksum
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/tiny-container-root-alpha1-arm64-debug.apk
+          cd dist
+          sha256sum tiny-container-root-alpha1-arm64-debug.apk > SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
           name: tiny-container-root-alpha-debug
-          path: app/build/outputs/apk/debug/*.apk
+          path: dist/
           if-no-files-found: error
