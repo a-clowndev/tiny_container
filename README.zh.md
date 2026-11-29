@@ -1,6 +1,14 @@
 [English](README.md)
 
-# Tiny Container
+# Tiny Container Root Edition
+
+> 本仓库是 [Cateners/tiny_container](https://github.com/Cateners/tiny_container) 的 GPL-3.0 实验性 fork。保留原 PRoot 功能，新增 ARM64 Android 的原生 chroot alpha。chroot 内程序以应用 UID 运行，不是 root shell。仅使用可信 rootfs，并保持 SELinux enforcing。
+
+- [Root Edition 文档（英文）](doc/ROOT-EDITION.md)
+- [Root Edition APK 构建状态](https://github.com/ariopratomo/tiny_container/actions)
+- [Root Edition 发布](https://github.com/ariopratomo/tiny_container/releases)
+
+## 原项目 PRoot 介绍
 
 > [!NOTE]
 > Linux 很强大。Linux 也可以易于使用。
@@ -40,7 +48,7 @@
 > 这个项目大量使用AI。考虑到这个完成度，不使用是不可能的吧...？对吧？  
 > 包括代码逻辑，布局，翻译等等。可能有些地方有意想不到的bug。请注意。
 
-我不会做的事: 
+原作者的范围（本 fork 新增实验性 chroot）: 
 - 支持chroot容器。项目前三年时不时有人让我支持它，理由通常是"性能更好"。  
   虽然理论如此，但从来没有人拿出实际对比数据，以及在什么场景下proot的慢会成为性能瓶颈。鉴于我从没有开发使用root的应用的经验（而且感觉管理root会非常麻烦），所以我不会支持chroot。  
   总之，如果确实需要，请使用Termux！如果需要自动的安装配置，可以尝试Kali Nethunter等等。
@@ -50,11 +58,11 @@
 
 ## 下载
 
-apk安装包见[releases](https://github.com/Cateners/tiny_container/releases)页面
+Root Edition 调试构建见本 fork 的 [Actions](https://github.com/ariopratomo/tiny_container/actions)。原项目 APK 不包含此 fork 的原生启动器。
 
 ## 编译
 
-克隆仓库后，在release页下载预编译库jniLibs.zip并解压到app/src/main/jniLibs/arm64-v8a，然后就可以正常在Android Studio打开项目编译了。  
+安装 SDK/NDK 后运行 `bash scripts/build-root-apk.sh`，请参阅 [Root Edition 构建文档](doc/ROOT-EDITION.md#build-and-test)。  
 如果要做到启动时自动安装容器的效果，可把容器重命名为rootfs.tar.zst并放到app/src/main/assets。  
 容器的信息，包括如何制作容器以及一些我已经制作好的容器在[此](https://github.com/tiny-computer/images)仓库。
 

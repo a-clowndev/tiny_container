@@ -248,6 +248,8 @@ class MainActivity : AppCompatActivity() {
     // ─── Intent 解析 ──────────────────────────────────────────
 
     private fun resolveIntentAction(intent: Intent?) {
+        // Never forward exported intents/shortcuts while the private root console is open.
+        if (com.fct.tc4.ui.page.RootContainerActivity.active) return
         when (intent?.action) {
             Intent.ACTION_MAIN -> onNormalLaunch()
             Intent.ACTION_SEND, Intent.ACTION_SEND_MULTIPLE -> onImportFile(intent)

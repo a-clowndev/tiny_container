@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tc4_root_mode">Chroot native (eksperimental)</string>
+    <string name="tc4_root_busy">Selesaikan operasi kontainer terlebih dahulu.</string>
+    <string name="tc4_root_import_first">Impor dan pilih kontainer terlebih dahulu.</string>
+    <string name="tc4_root_invalid">ID kontainer atau pengguna Android tidak didukung.</string>
+    <string name="tc4_root_check">Periksa</string>
+    <string name="tc4_root_start">Mulai shell</string>
+    <string name="tc4_root_stop">Hentikan</string>
+    <string name="tc4_root_vnc">Buka VNC</string>
+    <string name="tc4_root_ready">Kontainer: %1$s\nChroot native alpha — periksa sebelum mulai. Hanya rootfs ARM64 tepercaya. Hentikan PRoot dahulu.</string>
+    <string name="tc4_root_confirm">Izinkan setup native?</string>
+    <string name="tc4_root_warning">Root Android hanya dipakai untuk mount privat dan chroot. Program guest memakai UID aplikasi, bukan root host. Ini bukan sandbox keamanan. Gunakan rootfs tepercaya, pertahankan SELinux enforcing, dan cadangkan data. Skrip startup YAML tidak dijalankan di sini.</string>
+    <string name="tc4_root_missing">su atau helper tcroot tidak tersedia. Gunakan build ARM64 dengan dukungan root dan root manager yang sesuai.</string>
+    <string name="tc4_root_running">Sesi native dimulai/berjalan. Periksa terminal untuk izin root dan pesan kesalahan.</string>
+    <string name="tc4_root_exit">Sesi native berakhir (exit %1$d). Periksa output terminal.</string>
+    <string name="tc4_root_vnc_help">Jalankan VNC dengan kata sandi pada 127.0.0.1:5906 di guest terlebih dahulu. Jangan membuka VNC ke jaringan.</string>
+    <string name="tc4_root_connect">Hubungkan</string>
+</resources>

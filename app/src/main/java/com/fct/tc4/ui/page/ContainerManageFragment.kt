@@ -111,6 +111,22 @@ class ContainerManageFragment : Fragment() {
             onLaunch = { code -> mainViewModel.navigateTo(MainViewModel.Screen.ContainerMain(code)) }
         )
         binding.viewpager.adapter = adapter
+        binding.rootMode.setOnClickListener {
+            if (viewModel.pageState.value !is ContainerManagePageState.Idle ||
+                viewModel.installState.value !is InstallState.Idle ||
+                viewModel.exportState.value != null ||
+                viewModel.pendingDeleteConfirm.value != null) {
+                Snackbar.make(binding.root, R.string.tc4_root_busy, Snackbar.LENGTH_LONG).show()
+                return@setOnClickListener
+            }
+            val selected = viewModel.containers.value.getOrNull(binding.viewpager.currentItem)
+            if (selected == null) {
+                Snackbar.make(binding.root, R.string.tc4_root_import_first, Snackbar.LENGTH_LONG).show()
+                return@setOnClickListener
+            }
+            startActivity(Intent(requireContext(), RootContainerActivity::class.java)
+                .putExtra(RootContainerActivity.EXTRA_CODE, selected.code))
+        }
 
         // 页面滑动时保存位置到 ViewModel（旋转不丢失）
         binding.viewpager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {

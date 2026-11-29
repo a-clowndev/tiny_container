@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="8dp">
+    <TextView
+        android:id="@+id/root_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="8dp"
+        android:textAppearance="?attr/textAppearanceBodyMedium" />
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fillViewport="true">
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button android:id="@+id/root_check" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="@string/tc4_root_check" />
+            <Button android:id="@+id/root_start" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="@string/tc4_root_start" />
+            <Button android:id="@+id/root_stop" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="@string/tc4_root_stop" />
+            <Button android:id="@+id/root_vnc" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="@string/tc4_root_vnc" />
+        </LinearLayout>
+    </HorizontalScrollView>
+    <com.offsec.nhterm.frontend.session.view.TerminalView
+        android:id="@+id/terminal_view"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:focusable="true"
+        android:focusableInTouchMode="true" />
+    <com.offsec.nhterm.frontend.session.view.extrakey.ExtraKeysView
+        android:id="@+id/extra_keys"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+</LinearLayout>

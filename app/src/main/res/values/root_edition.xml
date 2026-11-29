@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tc4_root_app_name">Tiny Container Root</string>
+    <string name="tc4_root_mode">Native chroot (experimental)</string>
+    <string name="tc4_root_busy">Finish the current container operation first.</string>
+    <string name="tc4_root_import_first">Import and select a container first.</string>
+    <string name="tc4_root_invalid">Unsupported container ID or Android user.</string>
+    <string name="tc4_root_check">Check</string>
+    <string name="tc4_root_start">Start shell</string>
+    <string name="tc4_root_stop">Stop</string>
+    <string name="tc4_root_vnc">Open VNC</string>
+    <string name="tc4_root_ready">Container: %1$s\nNative chroot alpha — run Check before Start. Only trusted ARM64 rootfs images. PRoot must be stopped.</string>
+    <string name="tc4_root_confirm">Authorize native setup?</string>
+    <string name="tc4_root_warning">Android root is used for private mounts and chroot only. Guest programs run as the app UID, not host root. This is not a security sandbox. Use a trusted rootfs, keep SELinux enforcing, and back up your data. No upstream YAML startup scripts are run here.</string>
+    <string name="tc4_root_missing">su or the native tcroot helper is missing. Use a root-enabled ARM64 build and supported root manager.</string>
+    <string name="tc4_root_running">Native session starting/running. Check the terminal for root-manager prompts and errors.</string>
+    <string name="tc4_root_exit">Native session ended (exit %1$d). Check terminal output.</string>
+    <string name="tc4_root_vnc_help">Start a password-protected VNC server on 127.0.0.1:5906 inside your guest first. Do not expose the VNC server to the network.</string>
+    <string name="tc4_root_connect">Connect</string>
+</resources>

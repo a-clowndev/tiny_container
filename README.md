@@ -1,6 +1,19 @@
 [中文版](README.zh.md)
 
-# Tiny Container
+# Tiny Container Root Edition
+
+> **Experimental alpha** · Maintained fork of [Cateners/tiny_container](https://github.com/Cateners/tiny_container) (GPL-3.0-or-later). Original PRoot workflow retained; optional native chroot for rooted ARM64 Android. Do not install on a production device until on-device validation is complete.
+
+## Root Edition
+
+- **PRoot**: original import, desktop, terminal and configuration workflow; no root needed.
+- **Native chroot (alpha)**: select an imported container, tap **Native chroot**, run **Check**, authorize root and then **Start shell**. The launcher sets up private namespaces and drops to the Android app UID before running Linux programs.
+- **Private root console**: separate PTY, explicit authorization, Stop, and loopback AVNC connection. VNC server setup is manual; no YAML boot hooks or host-device forwarding in native mode.
+- New application ID: `io.github.ariopratomo.tinycontainerroot`. Separate app data from Tiny Container upstream.
+
+Read the [Root Edition guide](doc/ROOT-EDITION.md), [Indonesian quick start](doc/ROOT-EDITION.id.md), and [verification checklist](doc/ROOT-EDITION.md#device-validation-gate) before testing. Native chroot is **not a security sandbox or a guest-root shell**.
+
+## Upstream PRoot features (original project)
 
 > [!NOTE]
 > Linux is powerful. Linux can also be easy to use.
@@ -40,7 +53,7 @@ Yet few people outside the developer community realize the potential sitting in 
 > This project makes heavy use of AI. Given the level of completion, it's kind of unavoidable... isn't it? ^_^  
 > This includes code logic, layouts, translations, and more. There may be unexpected bugs in some places. Please be aware.
 
-What I won't do: 
+Original upstream author's scope (quoted project direction; this fork adds experimental chroot): 
 - Support chroot containers. For the first three years of this project, people occasionally asked me to support it, usually citing "better performance".  
   While that's true in theory, no one has ever provided actual benchmark data showing under what scenarios proot's slowness becomes a performance bottleneck. Since I have no experience developing apps that use root (and managing root seems like a huge hassle), I won't be supporting chroot.  
   In short, if you really need it, use Termux! If you need automated setup, try Kali Nethunter or similar.
@@ -50,11 +63,11 @@ What I won't do:
 
 ## Download
 
-APKs are available on the [releases](https://github.com/Cateners/tiny_container/releases) page.
+Root Edition debug builds, when CI succeeds, are available from [this fork’s Actions](https://github.com/ariopratomo/tiny_container/actions). Signed releases, if published, will be on [this fork’s releases](https://github.com/ariopratomo/tiny_container/releases). The [upstream releases](https://github.com/Cateners/tiny_container/releases) are the original PRoot app, not Root Edition.
 
 ## Build
 
-After cloning the repository, download the prebuilt library jniLibs.zip from the releases page and extract it to app/src/main/jniLibs/arm64-v8a. Then you can open and build the project normally in Android Studio.  
+For a Root Edition APK, use `bash scripts/build-root-apk.sh` with the Android SDK/NDK installed. The script verifies the pinned upstream native archive checksum, compiles the ARM64 launcher, builds the debug APK and checks the helper is packaged. See the [build guide](doc/ROOT-EDITION.md#build-and-test).  
 For automatic container installation on first launch, rename your container to rootfs.tar.zst and place it in app/src/main/assets.  
 For container information, including how to make your own containers and some pre-built containers I've already prepared, check out [this](https://github.com/tiny-computer/images) repository.
 

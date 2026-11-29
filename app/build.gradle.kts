@@ -26,11 +26,11 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.fct.tc4"
+        applicationId = "io.github.ariopratomo.tinycontainerroot"
         minSdk = 28
         targetSdk = 37
         versionCode = 4
-        versionName = "4.2.3"
+        versionName = "4.2.3-root-alpha1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         ndk {
             abiFilters.add("arm64-v8a")
